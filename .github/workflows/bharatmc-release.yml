@@ -21,6 +21,8 @@ jobs:
           java-version: '25'
           cache: 'gradle'
       - run: chmod +x ./gradlew
+      - name: Ensure base git tag exists for versioning
+        run: git describe --tags >/dev/null 2>&1 || git tag -f v1.10.0 HEAD~1 2>/dev/null || git tag -f v1.10.0 HEAD
       - name: Build spark Bukkit
         run: ./gradlew :spark-bukkit:build --no-daemon
       - name: Prepare Release Assets & Checksum
